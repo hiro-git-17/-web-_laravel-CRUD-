@@ -6,6 +6,10 @@ use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
+use App\Http\Controllers\Testcontroller;
+
+Route::get('/test', [Testcontroller::class, 'test'])->name('test');
+
 
 Route::get('/', function () {
     return view('welcome');
