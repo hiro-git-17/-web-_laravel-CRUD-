@@ -7,6 +7,9 @@ use App\Livewire\Settings\TwoFactor;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use App\Http\Controllers\Testcontroller;
+use App\Http\Controllers\PostController;
+
+
 
 Route::get('/test', [Testcontroller::class, 'test'])->name('test');
 
@@ -37,3 +40,6 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 });
+
+
+Route::get('post/create', [PostController::class, 'create']);
