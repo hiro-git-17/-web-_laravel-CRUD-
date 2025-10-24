@@ -14,7 +14,8 @@
             </div>
             <div class="w-full flex flex-col">
                 <label for="body" class="font-semibold mt-4">本文</label>
-                <textarea name="body" cols="30"
+                <textarea name="body" class="w-auto p-2 border border-gray-300 rounded-md" id="body"
+                 cols="30"
                 rows="8"></textarea>
             </div>
             <flux:button variant="primary" type="submit" class="w-full mt-4 cursor-pointer">
