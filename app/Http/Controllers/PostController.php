@@ -28,4 +28,8 @@ class PostController extends Controller
 
         return back();
     }
+    public function index(){
+        $posts = Post::all();
+        return view('post.index', compact('posts'));
+    }
 }
