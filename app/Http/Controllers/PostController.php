@@ -32,7 +32,7 @@ class PostController extends Controller
         return back();
     }
     public function index(){
-        $posts = Post::all();
+        $posts = Post::where('user_id', auth()->id())->get();
         return view('post.index', compact('posts'));
     }
 }
