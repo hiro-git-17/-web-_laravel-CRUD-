@@ -42,11 +42,13 @@ Route::middleware(['auth'])->group(function () {
 });
 
 
-Route::get('post/create', [PostController::class, 'create'])->middleware(['auth', 'admin']);
+// Route::get('post/create', [PostController::class, 'create'])->middleware(['auth', 'admin']);
 
-Route::post('post', [PostController::class, 'store'])->name('post.store');
-Route::get('post', [PostController::class, 'index']);
-Route::get('post/show/{post}', [PostController::class, 'show'])->name('post.show');
+// Route::post('post', [PostController::class, 'store'])->name('post.store');
+// Route::get('post', [PostController::class, 'index']);
+// Route::get('post/show/{post}', [PostController::class, 'show'])->name('post.show');
 
-Route::get('post/{post}/edit', [PostController::class, 'edit'])->name('post.edit');
-Route::patch('post/{post}', [PostController::class, 'update'])->name('post.update');
+// Route::get('post/{post}/edit', [PostController::class, 'edit'])->name('post.edit');
+// Route::patch('post/{post}', [PostController::class, 'update'])->name('post.update');
+
+Route::resource('post', PostController::class);
