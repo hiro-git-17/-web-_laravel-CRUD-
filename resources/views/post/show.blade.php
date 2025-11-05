@@ -3,11 +3,13 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             個別表示
         </h2>
-        @if (session('message'))
+        {{-- @if (session('message'))
             <div class="text-red-600 font-bold">
                 {{ session('message') }}
             </div>
-        @endif
+        @endif --}}
+
+ <x-message :message="session('message')" />
         <div class="mt-6 p-6 bg-white rounded-2xl shadow-md border border-gray-200">
             <div class="mt-4 p-4">
                 <p class="text-lg font-semibold">
