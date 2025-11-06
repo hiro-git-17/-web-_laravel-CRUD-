@@ -40,7 +40,7 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
-        
+
         Route::resource('post', PostController::class);
         
         Route::get('/users', UserList::class)->middleware('can:admin')->name('users.list');
