@@ -9,9 +9,10 @@ use Laravel\Fortify\Features;
 use App\Http\Controllers\Testcontroller;
 use App\Http\Controllers\PostController;
 
-
+use App\Livewire\UserList;
 
 Route::get('/test', [Testcontroller::class, 'test'])->name('test');
+
 
 
 Route::get('/', function () {
@@ -39,6 +40,10 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+        
+        Route::resource('post', PostController::class);
+        
+        Route::get('/users', UserList::class)->middleware('can:admin')->name('users.list');
 });
 
 
@@ -50,5 +55,3 @@ Route::middleware(['auth'])->group(function () {
 
 // Route::get('post/{post}/edit', [PostController::class, 'edit'])->name('post.edit');
 // Route::patch('post/{post}', [PostController::class, 'update'])->name('post.update');
-
-Route::resource('post', PostController::class);

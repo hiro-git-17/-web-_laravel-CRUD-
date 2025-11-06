@@ -8,6 +8,9 @@ use App\Models\User;
 
 use Illuminate\Support\ServiceProvider;
 
+// use Illuminate\Support\Facades\Gate;
+// use App\Models\User;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -23,6 +26,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Gate::define('admin', function (User $user) {
+            if($user->role === 'admin') {
+                return true;
+            }
+            return false;
+        });
+
         Gate::define('test', function (User $user){
             if($user->id === 1) {
                 return true;

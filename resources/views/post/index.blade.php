@@ -13,7 +13,10 @@
         <x-message :message="session('message')" />
 
         <div class="mx-auto px-6">
-            @foreach ($posts as $post)
+
+            <livewire:post-filter />
+
+            {{-- @foreach ($posts as $post)
                 <div class="mt-6 p-6 bg-white rounded-2xl shadow-md border border-gray-200">
                     <p class="p-4 text-lg font-semibold">
                         件名：
@@ -34,7 +37,7 @@
             @endforeach
             <div class="mb-4">
                 {{ $posts->links() }}
-            </div>
+            </div> --}}
         </div>
 
     </div>

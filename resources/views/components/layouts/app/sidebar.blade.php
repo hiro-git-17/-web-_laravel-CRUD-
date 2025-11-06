@@ -25,6 +25,13 @@
                     新規作成
                 </flux:navlist.item>
                 <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+                @can('admin')
+                    <flux:navlist.item icon="users" :href="route('users.list')"
+                    :current="request() -> routeIs('users.list')"
+                    wire:navigate>
+                        ユーザー一覧
+                    </flux:navlist.item>
+                @endcan
             </flux:navlist.group>
         </flux:navlist>
 
